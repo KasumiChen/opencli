@@ -6,7 +6,7 @@ Control the **ChatGPT Desktop App** from the terminal.
 
 - **Default fallback**: macOS AppleScript / Accessibility automation
 - **Experimental CDP path**: when `OPENCLI_CDP_ENDPOINT` is set, `chatgpt status`, `chatgpt read`, `chatgpt reasoning`, and `chatgpt send` use CDP instead
-- **Async by default**: `chatgpt send` only submits the prompt and returns `Submitted`; use `chatgpt read` later to fetch output
+- **Experimental CDP send**: `chatgpt send` still returns `Submitted` in CDP mode because it only submits the prompt; use `chatgpt read` later to fetch output
 - **Windows / WSL support**: experimental and CDP-only for this pass
 - **Still AppleScript/macOS only**: `chatgpt new`, `chatgpt ask`
 - **Reasoning picker scope**: experimental CDP currently targets only the top-level `Instant` / `Thinking` / `Pro` picker (`auto` aliases to `instant`)
@@ -16,7 +16,7 @@ Control the **ChatGPT Desktop App** from the terminal.
 
 ```bash
 opencli chatgpt send --reasoning pro "Research this carefully and take your time"
-opencli chatgpt status   # optional: Busy=Yes while ChatGPT is still working
+opencli chatgpt status -f json   # optional: inspect Busy / Reasoning / Composer details in structured output
 opencli chatgpt read     # later, fetch the current visible output
 ```
 

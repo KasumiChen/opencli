@@ -97,17 +97,17 @@ For long-running tasks, treat `send` as a **submit-only** step:
 opencli chatgpt send --reasoning pro "Research this carefully and take your time"
 # returns immediately with Status=Submitted after the prompt is submitted
 
-opencli chatgpt status
-# optional: Busy=Yes means ChatGPT is still working
+opencli chatgpt status -f json
+# optional: inspect Busy / Reasoning / Composer / Turns in structured output
 
 opencli chatgpt read
 # later, fetch the current visible output
 ```
 
-This is the intended product shape for the current ChatGPT desktop path: **submit now, read later**.
+This is the intended product shape for the current **experimental CDP** path: **submit now, read later**.
 
 ### `opencli chatgpt status`
-Checks the active CDP target and reports useful session state such as:
+Checks the active CDP target. The default table output stays intentionally narrow for compatibility; use `-f json` if you want structured session state such as:
 
 - current URL
 - current title

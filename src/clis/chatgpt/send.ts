@@ -3,9 +3,7 @@ import { CliError } from '../../errors.js';
 import { cli, Strategy } from '../../registry.js';
 import type { IPage } from '../../types.js';
 import {
-  chatGPTAsyncSendHint,
   chatGPTCDPHint,
-  formatChatGPTSendResultRow,
   hasChatGPTCDPConfigured,
   sendChatGPTCDP,
 } from './cdp.js';
@@ -13,20 +11,19 @@ import {
 export const sendCommand = cli({
   site: 'chatgpt',
   name: 'send',
-  description: 'Submit a message to ChatGPT Desktop and return immediately (use read later; experimental CDP when configured; AppleScript fallback on macOS)',
+  description: 'Send a message to the active ChatGPT Desktop App window',
   domain: 'localhost',
   strategy: Strategy.PUBLIC,
   browser: false,
   args: [
-    { name: 'text', required: true, positional: true, help: 'Message to submit (command returns immediately; use read later)' },
+    { name: 'text', required: true, positional: true, help: 'Message to send' },
     {
       name: 'reasoning',
       required: false,
       help: 'Experimental CDP only: switch the top-level reasoning mode before submitting (instant, thinking, pro; auto → instant)',
     },
   ],
-  columns: ['Status', 'Mode', 'Reasoning', 'Submit', 'InjectedText'],
-  footerExtra: () => chatGPTAsyncSendHint(),
+  columns: ['Status'],
   func: async (_page: IPage | null, kwargs: any) => {
     const text = kwargs.text as string;
     const reasoning = kwargs.reasoning as string | undefined;
@@ -77,9 +74,9 @@ export const sendCommand = cli({
         spawnSync('pbcopy', { input: clipBackup });
       }
 
-      return [formatChatGPTSendResultRow({ mode: 'AppleScript', submitMethod: 'clipboard-paste', injectedText: text })];
+      return [{ Status: 'Success' }];
     } catch (err: any) {
-      return [{ Status: 'Error: ' + err.message, Mode: 'AppleScript', Reasoning: '', Submit: '', InjectedText: text }];
+      return [{ Status: 'Error: ' + err.message }];
     }
   },
 });

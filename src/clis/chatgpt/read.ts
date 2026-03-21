@@ -8,7 +8,7 @@ import { chatGPTCDPHint, hasChatGPTCDPConfigured, readChatGPTCDP } from './cdp.j
 export const readCommand = cli({
   site: 'chatgpt',
   name: 'read',
-  description: 'Read the current ChatGPT conversation (use after async send to fetch output; experimental CDP when configured; AppleScript fallback on macOS)',
+  description: 'Read the last visible message from the focused ChatGPT Desktop window',
   domain: 'localhost',
   strategy: Strategy.PUBLIC,
   browser: false,
