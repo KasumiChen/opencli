@@ -1,12 +1,12 @@
 # Grok
 
-**Mode**: 🔐 Browser · **Domain**: `grok.com`
+**Mode**: 🔐 Browser consumer web · **Domain**: `grok.com`
 
 ## Commands
 
 | Command | Description |
 |---------|-------------|
-| `opencli grok ask` | Send a message to Grok and get response |
+| `opencli grok ask` | Send a prompt through the logged-in grok.com consumer web UI |
 
 ## Usage Examples
 
@@ -26,10 +26,16 @@ opencli grok ask --prompt "Write a long essay" --timeout 180
 | Option | Description |
 |--------|-------------|
 | `--prompt` | The message to send (required) |
-| `--timeout` | Wait timeout in seconds (default: 120) |
-| `--new` | Start a new chat session (default: false) |
+| `--timeout` | Wait timeout in seconds for a stabilized assistant reply (default: 120) |
+| `--new` | Best-effort fresh chat before sending (default: false) |
 
 ## Prerequisites
 
-- Chrome running and **logged into** grok.com
+- Chrome running with an already **logged into** grok.com consumer session
 - [Browser Bridge extension](/guide/browser-bridge) installed
+
+## Caveats
+
+- This path drives the Grok consumer web UI in the browser, not an API.
+- It depends on an already-authenticated session and can fail if Grok shows login, challenge, rate-limit, or other session-gating UI.
+- It may break when the Grok composer DOM, submit button behavior, or message bubble structure changes.
